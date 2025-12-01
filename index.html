@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agriculture Helper Bot</title>
+    <style>
+        /* --- CSS STYLES --- */
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f7f6;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+        .container {
+            background-color: #ffffff;
+            padding: 30px 40px;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            width: 100%;
+            max-width: 550px;
+        }
+        h1 {
+            color: #2c3e50;
+            text-align: center;
+            margin-bottom: 25px;
+        }
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+            color: #34495e;
+        }
+        input[type="text"], select {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 20px;
+            border: 1px solid #bdc3c7;
+            border-radius: 4px;
+            box-sizing: border-box; 
+        }
+        button {
+            background-color: #2ecc71;
+            color: white;
+            padding: 12px 20px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            width: 100%;
+            font-size: 16px;
+            transition: background-color 0.3s ease;
+        }
+        button:hover {
+            background-color: #27ae60;
+        }
+        .advice-output {
+            margin-top: 25px;
+            padding: 15px;
+            border: 1px solid #e0e6e8;
+            border-radius: 4px;
+            background-color: #ecf0f1;
+            white-space: pre-wrap; 
+            min-height: 120px;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+        .advice-output strong {
+            display: block;
+            margin-bottom: 5px;
+            color: #2c3e50;
+        }
+        /* --- END CSS STYLES --- */
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🌱 Agriculture Helper Bot</h1>
+        
+        <form id="advice-form">
+            
+            <label for="soil_type">Soil Type:</label>
+            <select id="soil_type" name="soil" required>
+                <option value="">Select Soil Type</option>
+                <option value="loamy">Loamy</option>
+                <option value="sandy">Sandy</option>
+                <option value="clay">Clay</option>
+                <option value="silty">Silty</option>
+            </select>
+
+            <label for="crop_name">Crop (e.g., rice, wheat, tomato):</label>
+            <input type="text" id="crop_name" name="crop" placeholder="Enter crop name" required>
+
+            <label for="season_name">Season:</label>
+            <select id="season_name" name="season" required>
+                <option value="">Select Season</option>
+                <option value="kharif">Kharif (Monsoon)</option>
+                <option value="rabi">Rabi (Winter)</option>
+                <option value="summer">Summer</option>
+            </select>
+            
+            <button type="submit">Get Advice</button>
+        </form>
+
+        <div id="output" class="advice-output">
+            Enter your details above and click 'Get Advice' to see crop recommendations.
+        </div>
+    </div>
+
+    <script>
+        // --- JAVASCRIPT LOGIC (Conversion of Python script) ---
+
+        /**
+         * Normalizes a string by stripping whitespace and converting to lowercase.
+         * @param {string} s - The input string.
+         * @returns {string} The normalized string.
+         */
+        function normalize(s) {
+            return (s || "").trim().toLowerCase();
+        }
+
+        /**
+         * Generates crop advice based on soil type, crop, and season.
+         * Logic is directly converted from agriculture_helper.py.
+         */
+        function generateAdvice(soilType, crop, season) {
+            const s = normalize(soilType);
+            const c = normalize(crop);
+            const se = normalize(season);
+
+            let watering = "";
+            let fertilizer = "";
+            let pests = "";
+            let tipsParts = [];
+            let tips = "";
+            
+            // 1. Watering guidance by soil
+            if (s === "sandy" || s === "sandy loam") {
+                watering = "Frequent light watering — sandy soils drain fast, avoid drought stress.";
+            } else if (s === "clay" || s === "heavy clay") {
+                watering = "Less frequent, deep watering — clay holds water; prevent waterlogging by proper drainage.";
+            } else if (s === "loamy" || s === "loam") {
+                watering = "Moderate watering — loam holds moisture well and supports steady growth.";
+            } else if (s === "silty") {
+                watering = "Moderate watering; watch for compaction and ensure oxygenation.";
+            } else {
+                watering = "Adjust watering to soil texture: drainier soils need more frequent watering, heavy soils less frequent.";
+            }
+
+            // 2. Fertilizer guidance by crop
+            if (c === "rice") {
+                fertilizer = "Apply balanced N-P-K; split nitrogen application at tillering and panicle initiation.";
+            } else if (c === "wheat") {
+                fertilizer = "Base application of phosphorus and potassium; split nitrogen at tillering and stem elongation.";
+            } else if (c === "maize" || c === "corn") {
+                fertilizer = "Higher nitrogen demand — apply N split (at planting and knee-high).";
+            } else if (c === "tomato" || c === "potato") {
+                fertilizer = "Use well-balanced NPK with additional potassium during fruit/tuber bulking.";
+            } else if (c === "legume" || c === "soybean" || c === "pea" || c === "beans") {
+                fertilizer = "Lower N required; ensure phosphorus and potassium; consider rhizobium inoculation.";
+            } else {
+                fertilizer = "Use balanced N-P-K based on a soil test; adjust N for leafy vs fruiting crops.";
+            }
+
+            // 3. Pests guidance by season and crop
+            pests = "Monitor regularly for common pests and diseases; use cultural controls first (crop rotation, sanitation).";
+            if (se === "monsoon" || se === "kharif") {
+                pests += " Wet season favors fungal diseases — ensure good airflow and avoid overhead watering.";
+            }
+            if (se === "summer") {
+                pests += " Hot season can increase bollworms/borers in many crops — monitor pheromone traps.";
+            }
+            if (c === "tomato" || c === "potato") {
+                pests += " Watch for late blight and aphids; remove affected foliage promptly.";
+            }
+            
+            // 4. Tips
+            tipsParts.push("Do a simple soil test before major fertilization.");
+            if (s === "clay") {
+                tipsParts.push("Improve drainage and add organic matter to loosen the soil.");
+            } else if (s === "sandy") {
+                tipsParts.push("Add organic matter (compost) to increase water and nutrient retention.");
+            } else {
+                tipsParts.push("Maintain organic matter and mulch to conserve moisture and suppress weeds.");
+            }
+
+            if (se === "kharif" || se === "monsoon") {
+                tipsParts.push("Prefer tolerant varieties and stagger planting to avoid peak pest/disease pressures.");
+            }
+
+            tips = tipsParts.join(" ");
+
+            // Final result object matches requested lines
+            return {
+                "Watering": watering,
+                "Fertilizer": fertilizer,
+                "Pests": pests,
+                "Tips": tips,
+            };
+        }
+
+        /**
+         * Formats the advice dictionary into the required bulleted output string.
+         */
+        function formatOutput(advice) {
+            return `
+- Watering: ${advice.Watering}
+- Fertilizer: ${advice.Fertilizer}
+- Pests: ${advice.Pests}
+- Tips: ${advice.Tips}
+            `.trim();
+        }
+
+        /**
+         * Event listener for the form submission.
+         */
+        document.getElementById('advice-form').addEventListener('submit', function(event) {
+            event.preventDefault(); // Stop the default form submission
+
+            const soil = document.getElementById('soil_type').value;
+            const crop = document.getElementById('crop_name').value;
+            const season = document.getElementById('season_name').value;
+            const outputDiv = document.getElementById('output');
+
+            // Generate advice using the JS function
+            const advice = generateAdvice(soil, crop, season);
+            const formattedAdvice = formatOutput(advice);
+
+            // Display the result
+            outputDiv.innerHTML = `
+                <strong>Advice for ${crop.toUpperCase()} in the ${season.toUpperCase()} Season:</strong>
+                ${formattedAdvice}
+            `;
+        });
+
+        // --- END JAVASCRIPT LOGIC ---
+    </script>
+</body>
+</html>
